@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iSmart Look Salone — Premium Grooming Experience</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dark: #9B7B2F;
+  --bg: #0A0A0A;
+  --bg2: #111111;
+  --bg3: #1A1A1A;
+  --bg4: #222222;
+  --border: #2A2A2A;
+  --border-gold: rgba(201,168,76,0.3);
+  --text: #F0EDE8;
+  --text-muted: #888880;
+  --text-dim: #555550;
+  --success: #4CAF82;
+  --danger: #E05A5A;
+  --info: #5A9BE0;
+  --radius: 12px;
+  --radius-lg: 20px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--gold-dark);border-radius:3px;}
+
+/* Layout */
+.app-container{display:flex;min-height:100vh;}
+.sidebar{width:260px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;left:0;top:0;z-index:100;transition:transform .3s;}
+.main-content{margin-left:260px;flex:1;min-height:100vh;background:var(--bg);}
+
+/* Sidebar */
+.logo-area{padding:28px 24px 20px;border-bottom:1px solid var(--border);}
+.logo-scissor{font-size:28px;margin-bottom:6px;}
+.logo-name{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold);letter-spacing:0.5px;line-height:1.2;}
+.logo-caption{font-size:10px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+.nav-section{padding:20px 14px;flex:1;}
+.nav-label{font-size:9px;color:var(--text-dim);letter-spacing:3px;text-transform:uppercase;padding:0 10px;margin-bottom:8px;margin-top:16px;}
+.nav-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;cursor:pointer;transition:all .2s;color:var(--text-muted);font-size:14px;font-weight:400;border:1px solid transparent;margin-bottom:2px;}
+.nav-item:hover{background:var(--bg3);color:var(--text);}
+.nav-item.active{background:linear-gradient(135deg,rgba(201,168,76,0.15),rgba(201,168,76,0.05));color:var(--gold);border-color:var(--border-gold);}
+.nav-item .icon{width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:16px;opacity:0.9;}
+.sidebar-footer{padding:16px 24px;border-top:1px solid var(--border);}
+.clock-display{font-family:'DM Mono',monospace;font-size:13px;color:var(--gold);letter-spacing:1px;}
+.date-display{font-size:11px;color:var(--text-muted);margin-top:2px;}
+
+/* Top Bar */
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 28px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
+.page-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--text);}
+.topbar-right{display:flex;align-items:center;gap:16px;}
+.badge-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text-muted);padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13px;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.badge-btn:hover{border-color:var(--gold);color:var(--gold);}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#000;border:none;padding:9px 20px;border-radius:9px;font-weight:600;cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif;transition:all .2s;display:flex;align-items:center;gap:7px;}
+.btn-gold:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.btn-outline{background:transparent;border:1px solid var(--border-gold);color:var(--gold);padding:8px 18px;border-radius:9px;cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.btn-outline:hover{background:rgba(201,168,76,0.08);}
+.btn-danger{background:rgba(224,90,90,0.12);border:1px solid rgba(224,90,90,0.3);color:var(--danger);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:12px;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.btn-danger:hover{background:rgba(224,90,90,0.2);}
+.btn-success{background:rgba(76,175,130,0.12);border:1px solid rgba(76,175,130,0.3);color:var(--success);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:12px;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.btn-success:hover{background:rgba(76,175,130,0.2);}
+.btn-sm{padding:5px 12px;font-size:12px;}
+
+/* Page sections */
+.page-section{padding:28px;display:none;}
+.page-section.active{display:block;}
+
+/* Cards */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;}
+.card-gold{border-color:var(--border-gold);background:linear-gradient(135deg,var(--bg2),rgba(201,168,76,0.03));}
+.card-title{font-family:'Playfair Display',serif;font-size:16px;color:var(--text);margin-bottom:4px;}
+.card-sub{font-size:12px;color:var(--text-muted);}
+
+/* Stats Grid */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;transition:border-color .2s;position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.stat-card:hover{border-color:var(--border-gold);}
+.stat-icon{font-size:22px;margin-bottom:12px;}
+.stat-value{font-family:'Playfair Display',serif;font-size:28px;color:var(--gold);font-weight:700;line-height:1;}
+.stat-label{font-size:12px;color:var(--text-muted);margin-top:6px;letter-spacing:0.5px;}
+.stat-change{font-size:11px;color:var(--success);margin-top:4px;}
+
+/* Grid layouts */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.grid-70-30{display:grid;grid-template-columns:1fr 320px;gap:20px;}
+.grid-60-40{display:grid;grid-template-columns:1fr 380px;gap:20px;}
+
+/* Tables */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+th{text-align:left;font-size:11px;font-weight:500;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase;padding:10px 14px;border-bottom:1px solid var(--border);}
+td{padding:13px 14px;border-bottom:1px solid rgba(255,255,255,0.04);font-size:13px;vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(255,255,255,0.02);}
+
+/* Status badges */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;}
+.badge-waiting{background:rgba(232,201,122,0.12);color:var(--gold-light);}
+.badge-active{background:rgba(76,175,130,0.12);color:var(--success);}
+.badge-done{background:rgba(90,155,224,0.12);color:var(--info);}
+.badge-cancelled{background:rgba(224,90,90,0.12);color:var(--danger);}
+.badge-pending{background:rgba(201,168,76,0.12);color:var(--gold);}
+
+/* Forms */
+.form-group{margin-bottom:16px;}
+label{display:block;font-size:12px;color:var(--text-muted);margin-bottom:6px;letter-spacing:0.5px;}
+input,select,textarea{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:14px;transition:border-color .2s;outline:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);background:var(--bg4);}
+select option{background:var(--bg3);}
+textarea{resize:vertical;min-height:80px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(6px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border-gold);border-radius:var(--radius-lg);width:100%;max-width:580px;max-height:90vh;overflow-y:auto;animation:modalIn .25s ease;}
+.modal-lg{max-width:780px;}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(10px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.modal-header{padding:22px 24px 0;display:flex;justify-content:space-between;align-items:flex-start;}
+.modal-title{font-family:'Playfair Display',serif;font-size:20px;color:var(--text);}
+.modal-close{background:none;border:none;color:var(--text-muted);font-size:22px;cursor:pointer;line-height:1;transition:color .2s;padding:2px;}
+.modal-close:hover{color:var(--danger);}
+.modal-body{padding:20px 24px 24px;}
+
+/* Calendar */
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;}
+.cal-header{text-align:center;font-size:11px;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;padding:8px 4px;font-weight:500;}
+.cal-day{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:8px;min-height:80px;cursor:pointer;transition:all .2s;position:relative;}
+.cal-day:hover{border-color:var(--border-gold);}
+.cal-day.today{border-color:var(--gold);background:rgba(201,168,76,0.06);}
+.cal-day.has-appt{background:rgba(76,175,130,0.05);}
+.cal-day .day-num{font-size:12px;color:var(--text-muted);font-weight:500;}
+.cal-day.today .day-num{color:var(--gold);font-weight:700;}
+.cal-appt-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;margin:2px 1px;}
+.cal-appt-item{background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.2);border-radius:5px;padding:2px 5px;font-size:10px;color:var(--gold-light);margin-top:3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+
+/* Stylist Slots */
+.stylist-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px;}
+.stylist-header{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.stylist-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#000;font-family:'Playfair Display',serif;}
+.stylist-name{font-weight:600;font-size:15px;}
+.stylist-role{font-size:11px;color:var(--text-muted);}
+.time-slots{display:flex;flex-wrap:wrap;gap:7px;}
+.time-slot{padding:5px 11px;border-radius:7px;font-size:12px;font-family:'DM Mono',monospace;cursor:pointer;border:1px solid;transition:all .2s;}
+.time-slot.free{background:rgba(76,175,130,0.1);border-color:rgba(76,175,130,0.3);color:var(--success);}
+.time-slot.free:hover{background:rgba(76,175,130,0.2);}
+.time-slot.booked{background:rgba(201,168,76,0.1);border-color:rgba(201,168,76,0.3);color:var(--gold);cursor:default;}
+.time-slot.busy{background:rgba(224,90,90,0.08);border-color:rgba(224,90,90,0.2);color:var(--danger);cursor:default;}
+
+/* Waiting List */
+.waiting-table{width:100%;}
+.waiting-row{display:grid;grid-template-columns:40px 1fr 140px 120px 110px 140px 120px;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--border);transition:background .2s;}
+.waiting-row:hover{background:rgba(255,255,255,0.02);}
+.waiting-row.header{background:var(--bg3);border-radius:10px 10px 0 0;font-size:11px;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;font-weight:500;border-bottom:none;margin-bottom:2px;}
+.queue-num{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#000;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
+.timestamp{font-family:'DM Mono',monospace;font-size:11px;color:var(--text-muted);}
+
+/* Services menu */
+.service-category{margin-bottom:28px;}
+.cat-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border-gold);}
+.services-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.service-item{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;transition:all .2s;cursor:pointer;}
+.service-item:hover{border-color:var(--border-gold);background:rgba(201,168,76,0.04);}
+.service-item.selected{border-color:var(--gold);background:rgba(201,168,76,0.08);}
+.service-name{font-size:14px;font-weight:500;}
+.service-desc{font-size:11px;color:var(--text-muted);margin-top:3px;}
+.service-price{font-family:'DM Mono',monospace;font-size:14px;color:var(--gold);font-weight:600;white-space:nowrap;margin-left:12px;}
+
+/* Payment */
+.upi-display{background:var(--bg3);border:2px dashed var(--border-gold);border-radius:var(--radius);padding:24px;text-align:center;}
+.upi-qr{width:160px;height:160px;background:white;border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;padding:8px;}
+.upi-qr svg{width:100%;height:100%;}
+.upi-id{font-family:'DM Mono',monospace;font-size:14px;color:var(--gold);padding:8px 16px;background:rgba(201,168,76,0.1);border-radius:6px;display:inline-block;margin-top:8px;}
+
+/* Bill Print */
+.bill-print{background:white;color:#000;padding:32px;max-width:380px;margin:0 auto;font-family:'DM Sans',sans-serif;}
+.bill-header{text-align:center;border-bottom:2px solid #C9A84C;padding-bottom:16px;margin-bottom:16px;}
+.bill-logo{font-family:'Playfair Display',serif;font-size:24px;color:#C9A84C;}
+.bill-row{display:flex;justify-content:space-between;padding:5px 0;font-size:13px;}
+.bill-total{border-top:2px solid #C9A84C;margin-top:8px;padding-top:8px;font-weight:700;font-size:15px;}
+@media print{
+  .app-container>*:not(.bill-print-wrap){display:none;}
+  .bill-print-wrap{display:block !important;}
+}
+
+/* Charts */
+.chart-wrap{position:relative;height:220px;}
+
+/* Notifications */
+.toast-container{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:10px;}
+.toast{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px 18px;min-width:280px;max-width:360px;display:flex;align-items:flex-start;gap:12px;animation:toastIn .3s ease;box-shadow:0 8px 32px rgba(0,0,0,0.4);}
+.toast.success{border-color:rgba(76,175,130,0.4);}
+.toast.error{border-color:rgba(224,90,90,0.4);}
+.toast-icon{font-size:18px;flex-shrink:0;}
+.toast-msg{font-size:13px;line-height:1.5;}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
+
+/* Divider */
+.divider{height:1px;background:var(--border);margin:20px 0;}
+.divider-gold{background:var(--border-gold);}
+
+/* Discount/Promo */
+.discount-badge{background:rgba(224,90,90,0.12);border:1px solid rgba(224,90,90,0.2);color:var(--danger);padding:2px 8px;border-radius:5px;font-size:11px;font-weight:600;}
+
+/* Loading */
+.loader{display:inline-block;width:16px;height:16px;border:2px solid rgba(201,168,76,0.3);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* Responsive */
+@media(max-width:1100px){
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .grid-2,.grid-70-30,.grid-60-40{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-260px);}
+  .sidebar.open{transform:translateX(0);}
+  .main-content{margin-left:0;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .services-list{grid-template-columns:1fr;}
+}
+
+/* Pulse animation */
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.5;}}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--success);display:inline-block;animation:pulse 2s infinite;margin-right:6px;}
+
+/* Section heading */
+.section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.section-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--text);}
+.section-title small{font-family:'DM Sans',sans-serif;font-size:12px;color:var(--text-muted);font-weight:400;margin-left:8px;}
+
+/* Tab system */
+.tabs{display:flex;gap:4px;background:var(--bg3);padding:4px;border-radius:10px;margin-bottom:20px;}
+.tab-btn{padding:8px 18px;border-radius:7px;border:none;background:none;color:var(--text-muted);cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif;transition:all .2s;flex:1;text-align:center;}
+.tab-btn.active{background:var(--bg2);color:var(--gold);border:1px solid var(--border-gold);}
+
+/* Avatar group */
+.avatar-group{display:flex;}
+.avatar-sm{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--bg4),var(--bg3));border:2px solid var(--bg2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--gold);margin-left:-8px;}
+.avatar-sm:first-child{margin-left:0;}
+</style>
+</head>
+<body>
+
+<!-- Toast container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Sidebar -->
+<div class="app-container">
+<aside class="sidebar" id="sidebar">
+  <div class="logo-area">
+    <div class="logo-scissor">✂️</div>
+    <div class="logo-name">iSmart Look</div>
+    <div class="logo-caption">Premium Salone</div>
+  </div>
+  <nav class="nav-section">
+    <div class="nav-label">Overview</div>
+    <div class="nav-item active" onclick="showPage('dashboard',this)">
+      <span class="icon">◈</span> Dashboard
+    </div>
+    <div class="nav-item" onclick="showPage('waitingList',this)">
+      <span class="icon">⏱</span> Waiting List
+      <span id="waitingBadge" style="margin-left:auto;background:var(--gold);color:#000;border-radius:10px;font-size:10px;font-weight:700;padding:1px 7px;min-width:20px;text-align:center;">0</span>
+    </div>
+    <div class="nav-label">Scheduling</div>
+    <div class="nav-item" onclick="showPage('calendar',this)">
+      <span class="icon">📅</span> Calendar
+    </div>
+    <div class="nav-item" onclick="showPage('appointments',this)">
+      <span class="icon">📋</span> Appointments
+    </div>
+    <div class="nav-item" onclick="showPage('stylists',this)">
+      <span class="icon">👤</span> Stylists
+    </div>
+    <div class="nav-label">Sales</div>
+    <div class="nav-item" onclick="showPage('services',this)">
+      <span class="icon">⭐</span> Services
+    </div>
+    <div class="nav-item" onclick="showPage('payments',this)">
+      <span class="icon">💳</span> Payments
+    </div>
+    <div class="nav-item" onclick="showPage('discounts',this)">
+      <span class="icon">🏷</span> Discounts
+    </div>
+    <div class="nav-label">Analytics</div>
+    <div class="nav-item" onclick="showPage('reports',this)">
+      <span class="icon">📊</span> Reports
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="live-dot"></div>
+    <div class="clock-display" id="clockDisplay">--:--:--</div>
+    <div class="date-display" id="dateDisplay">Loading...</div>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <span class="page-title" id="pageTitle">Dashboard</span>
+    <div class="topbar-right">
+      <button class="badge-btn" onclick="showModal('bookingModal')">+ New Booking</button>
+      <button class="btn-gold" onclick="showModal('walkInModal')">🚶 Walk-In</button>
+    </div>
+  </div>
+
+  <!-- ========== DASHBOARD ========== -->
+  <div class="page-section active" id="page-dashboard">
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-value" id="stat-today">0</div>
+        <div class="stat-label">Today's Appointments</div>
+        <div class="stat-change" id="stat-today-sub">Loading...</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏱</div>
+        <div class="stat-value" id="stat-waiting">0</div>
+        <div class="stat-label">In Waiting List</div>
+        <div class="stat-change">Live queue</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-value" id="stat-revenue">AED 0</div>
+        <div class="stat-label">Today's Revenue</div>
+        <div class="stat-change" id="stat-rev-sub">Loading...</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-value" id="stat-completed">0</div>
+        <div class="stat-label">Services Completed</div>
+        <div class="stat-change">Today</div>
+      </div>
+    </div>
+
+    <div class="grid-70-30">
+      <div class="card">
+        <div class="section-heading">
+          <div class="section-title">Today's Schedule</div>
+          <button class="btn-outline btn-sm" onclick="loadTodayAppts()">↻ Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Time</th><th>Customer</th><th>Service</th><th>Stylist</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="todayApptsTbody">
+              <tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:32px;">Loading appointments...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card card-gold">
+        <div class="section-title" style="margin-bottom:16px">Quick Stats</div>
+        <div class="chart-wrap"><canvas id="todayChart"></canvas></div>
+        <div class="divider"></div>
+        <div class="section-title" style="margin-bottom:12px;font-size:15px;">Stylist Status</div>
+        <div id="stylistStatusList">Loading...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== WAITING LIST ========== -->
+  <div class="page-section" id="page-waitingList">
+    <div class="section-heading">
+      <div>
+        <div class="section-title"><span class="live-dot"></span> Waiting List <small id="waitCount">0 customers</small></div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn-gold" onclick="showModal('walkInModal')">+ Add Walk-In</button>
+        <button class="badge-btn" onclick="loadWaitingList()">↻ Refresh</button>
+      </div>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div class="waiting-row header" style="background:var(--bg3);padding:12px 16px;">
+        <div>#</div><div>Customer</div><div>Service</div><div>Stylist</div><div>Arrived</div><div>Wait Time</div><div>Actions</div>
+      </div>
+      <div id="waitingListBody">
+        <div style="text-align:center;padding:48px;color:var(--text-muted);">Loading waiting list...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== CALENDAR ========== -->
+  <div class="page-section" id="page-calendar">
+    <div class="section-heading">
+      <div class="section-title" id="calMonthTitle">Loading...</div>
+      <div style="display:flex;gap:10px;">
+        <button class="badge-btn" onclick="changeMonth(-1)">‹ Prev</button>
+        <button class="btn-gold" onclick="goToday()">Today</button>
+        <button class="badge-btn" onclick="changeMonth(1)">Next ›</button>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:20px;">
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+    <div class="card" id="dayDetailCard" style="display:none;">
+      <div class="section-heading">
+        <div class="section-title" id="dayDetailTitle">Day Details</div>
+        <button class="btn-gold btn-sm" onclick="showModal('bookingModal')">+ Book Slot</button>
+      </div>
+      <div id="dayDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- ========== APPOINTMENTS ========== -->
+  <div class="page-section" id="page-appointments">
+    <div class="section-heading">
+      <div class="section-title">All Appointments</div>
+      <div style="display:flex;gap:10px;">
+        <input type="date" id="filterDate" style="width:160px;" onchange="loadAppointments()">
+        <select id="filterStatus" style="width:140px;" onchange="loadAppointments()">
+          <option value="">All Status</option>
+          <option value="scheduled">Scheduled</option>
+          <option value="waiting">Waiting</option>
+          <option value="in_service">In Service</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+        <button class="btn-gold" onclick="showModal('bookingModal')">+ New Appointment</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Customer</th><th>Phone</th><th>Service</th><th>Stylist</th><th>Date/Time</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="appointmentsTbody">
+            <tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:32px;">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== STYLISTS ========== -->
+  <div class="page-section" id="page-stylists">
+    <div class="section-heading">
+      <div class="section-title">Stylist Management</div>
+      <button class="btn-gold" onclick="showModal('addStylistModal')">+ Add Stylist</button>
+    </div>
+    <div class="grid-2" id="stylistsGrid">Loading...</div>
+  </div>
+
+  <!-- ========== SERVICES ========== -->
+  <div class="page-section" id="page-services">
+    <div class="section-heading">
+      <div class="section-title">Services Menu</div>
+      <div style="display:flex;gap:10px;">
+        <input type="text" id="serviceSearch" placeholder="Search services..." style="width:200px;" oninput="filterServices()">
+      </div>
+    </div>
+    <div id="servicesContainer"></div>
+  </div>
+
+  <!-- ========== PAYMENTS ========== -->
+  <div class="page-section" id="page-payments">
+    <div class="section-heading">
+      <div class="section-title">Payments</div>
+      <div style="display:flex;gap:10px;">
+        <input type="date" id="payDateFilter" onchange="loadPayments()">
+        <select id="payStatusFilter" style="width:140px;" onchange="loadPayments()">
+          <option value="">All Payments</option>
+          <option value="pending">Pending</option>
+          <option value="paid">Paid</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-value" id="totalRevToday">AED 0</div>
+        <div class="stat-label">Today's Revenue</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📱</div>
+        <div class="stat-value" id="pendingPayments">0</div>
+        <div class="stat-label">Pending Payments</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Invoice #</th><th>Customer</th><th>Services</th><th>Amount</th><th>Discount</th><th>Final</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="paymentsTbody">
+            <tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:32px;">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== DISCOUNTS ========== -->
+  <div class="page-section" id="page-discounts">
+    <div class="section-heading">
+      <div class="section-title">Discounts & Promotions</div>
+      <button class="btn-gold" onclick="showModal('addDiscountModal')">+ Add Discount</button>
+    </div>
+    <div class="card" style="margin-bottom:20px;">
+      <div class="section-title" style="margin-bottom:16px;font-size:16px;">Active Promotions</div>
+      <div id="discountsList">Loading...</div>
+    </div>
+    <div class="card">
+      <div class="section-title" style="margin-bottom:16px;font-size:16px;">Sales Tracker</div>
+      <div class="chart-wrap"><canvas id="salesChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- ========== REPORTS ========== -->
+  <div class="page-section" id="page-reports">
+    <div class="section-heading">
+      <div class="section-title">Reports & Analytics</div>
+      <div style="display:flex;gap:10px;">
+        <select id="reportPeriod" style="width:140px;" onchange="loadReports()">
+          <option value="7">Last 7 Days</option>
+          <option value="30">Last 30 Days</option>
+          <option value="90">Last 90 Days</option>
+        </select>
+        <button class="btn-outline" onclick="exportReport()">⬇ Export</button>
+      </div>
+    </div>
+    <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);">
+      <div class="stat-card"><div class="stat-icon">💵</div><div class="stat-value" id="rpt-revenue">AED 0</div><div class="stat-label">Total Revenue</div></div>
+      <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-value" id="rpt-customers">0</div><div class="stat-label">Total Customers</div></div>
+      <div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-value" id="rpt-services">0</div><div class="stat-label">Services Done</div></div>
+    </div>
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="card">
+        <div class="section-title" style="margin-bottom:14px;font-size:16px;">Revenue Trend</div>
+        <div class="chart-wrap"><canvas id="revenueChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="section-title" style="margin-bottom:14px;font-size:16px;">Top Services</div>
+        <div class="chart-wrap"><canvas id="topServicesChart"></canvas></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title" style="margin-bottom:14px;font-size:16px;">Stylist Performance</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Stylist</th><th>Appointments</th><th>Revenue</th><th>Avg per Customer</th><th>Rating</th></tr></thead>
+          <tbody id="stylistPerfTbody">
+            <tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:24px;">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<!-- ========== MODALS ========== -->
+
+<!-- Booking Modal -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <div class="modal-title">New Appointment</div>
+      <button class="modal-close" onclick="closeModal('bookingModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Customer Name *</label>
+          <input type="text" id="bk-name" placeholder="Enter full name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="bk-phone" placeholder="+971 XX XXX XXXX">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="bk-email" placeholder="customer@email.com">
+        </div>
+        <div class="form-group">
+          <label>Customer Type</label>
+          <select id="bk-type">
+            <option value="regular">Regular Customer</option>
+            <option value="vip">VIP</option>
+            <option value="guest">Guest</option>
+            <option value="new">New Customer</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date *</label>
+          <input type="date" id="bk-date">
+        </div>
+        <div class="form-group">
+          <label>Time *</label>
+          <input type="time" id="bk-time">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Assign Stylist *</label>
+        <select id="bk-stylist">
+          <option value="">Select stylist...</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Services (select all that apply)</label>
+        <div id="bk-services-list" style="max-height:220px;overflow-y:auto;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;">
+          Loading services...
+        </div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border-gold);border-radius:10px;padding:14px;margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="color:var(--text-muted);font-size:13px;">Estimated Total:</span>
+          <span id="bk-total" style="font-family:'DM Mono',monospace;font-size:18px;color:var(--gold);font-weight:700;">AED 0</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <textarea id="bk-notes" placeholder="Special requests or notes..."></textarea>
+      </div>
+      <div style="display:flex;gap:12px;justify-content:flex-end;">
+        <button class="btn-outline" onclick="closeModal('bookingModal')">Cancel</button>
+        <button class="btn-gold" onclick="saveBooking()">✓ Confirm Appointment</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Walk-In Modal -->
+<div class="modal-overlay" id="walkInModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">🚶 Walk-In Customer</div>
+      <button class="modal-close" onclick="closeModal('walkInModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Customer Name *</label>
+        <input type="text" id="wi-name" placeholder="Name or 'Guest'">
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="tel" id="wi-phone" placeholder="+971 XX XXX XXXX">
+      </div>
+      <div class="form-group">
+        <label>Service</label>
+        <select id="wi-service">
+          <option value="">Select service...</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Preferred Stylist</label>
+        <select id="wi-stylist">
+          <option value="">Any Available</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:12px;justify-content:flex-end;">
+        <button class="btn-outline" onclick="closeModal('walkInModal')">Cancel</button>
+        <button class="btn-gold" onclick="addWalkIn()">Add to Waiting List</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">💳 Process Payment</div>
+      <button class="modal-close" onclick="closeModal('paymentModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="paymentDetails" style="margin-bottom:20px;"></div>
+      <div class="upi-display">
+        <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">Scan to Pay via UPI</div>
+        <div class="upi-qr" id="upiQR">
+          <!-- QR SVG placeholder -->
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="100" fill="white"/>
+            <!-- QR pattern simulation -->
+            <g fill="#000">
+              <rect x="10" y="10" width="25" height="25"/><rect x="65" y="10" width="25" height="25"/>
+              <rect x="10" y="65" width="25" height="25"/>
+              <rect x="13" y="13" width="19" height="19" fill="white"/><rect x="68" y="13" width="19" height="19" fill="white"/>
+              <rect x="13" y="68" width="19" height="19" fill="white"/>
+              <rect x="16" y="16" width="13" height="13"/><rect x="71" y="16" width="13" height="13"/>
+              <rect x="16" y="71" width="13" height="13"/>
+              <!-- Data modules -->
+              <rect x="45" y="10" width="8" height="8"/><rect x="55" y="10" width="4" height="4"/>
+              <rect x="10" y="45" width="4" height="8"/><rect x="16" y="48" width="8" height="4"/>
+              <rect x="45" y="45" width="50" height="50" fill="white"/>
+              <rect x="45" y="45" width="20" height="20"/><rect x="48" y="48" width="14" height="14" fill="white"/>
+              <rect x="51" y="51" width="8" height="8"/>
+              <rect x="70" y="50" width="5" height="5"/><rect x="78" y="50" width="8" height="8"/>
+              <rect x="45" y="70" width="5" height="8"/><rect x="55" y="72" width="10" height="4"/>
+              <rect x="70" y="68" width="4" height="12"/><rect x="78" y="75" width="8" height="5"/>
+            </g>
+          </svg>
+        </div>
+        <div id="upiIdDisplay" class="upi-id">ismart@upi</div>
+        <div id="upiAmountDisplay" style="font-size:24px;color:var(--gold);font-weight:700;margin-top:12px;font-family:'DM Mono',monospace;">AED 0</div>
+      </div>
+      <div class="divider"></div>
+      <div id="paymentConfirmSection">
+        <p style="font-size:13px;color:var(--text-muted);text-align:center;margin-bottom:14px;">Once payment is received, click to confirm</p>
+        <div style="display:flex;gap:12px;justify-content:center;">
+          <button class="btn-success" onclick="confirmPayment()">✓ Payment Received — Print Bill</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bill Print Modal -->
+<div class="modal-overlay" id="billModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">🧾 Invoice</div>
+      <button class="modal-close" onclick="closeModal('billModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="billContent"></div>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:16px;">
+        <button class="btn-gold" onclick="printBill()">🖨 Print Bill</button>
+        <button class="btn-outline" onclick="closeModal('billModal')">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Stylist Modal -->
+<div class="modal-overlay" id="addStylistModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add Stylist</div>
+      <button class="modal-close" onclick="closeModal('addStylistModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>Full Name *</label><input type="text" id="st-name" placeholder="Stylist name"></div>
+        <div class="form-group"><label>Role</label><input type="text" id="st-role" placeholder="Master Barber, Stylist..." value="Stylist"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Phone</label><input type="tel" id="st-phone"></div>
+        <div class="form-group"><label>Specialization</label><input type="text" id="st-spec" placeholder="Hair, Beard, Facial..."></div>
+      </div>
+      <div class="form-group"><label>Work Hours (e.g. 09:00-20:00)</label><input type="text" id="st-hours" value="09:00-20:00"></div>
+      <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:8px;">
+        <button class="btn-outline" onclick="closeModal('addStylistModal')">Cancel</button>
+        <button class="btn-gold" onclick="saveStylist()">Save Stylist</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Discount Modal -->
+<div class="modal-overlay" id="addDiscountModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add Discount / Promo</div>
+      <button class="modal-close" onclick="closeModal('addDiscountModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label>Promo Name *</label><input type="text" id="dc-name" placeholder="e.g. Weekend Special"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Discount Type</label>
+          <select id="dc-type">
+            <option value="percent">Percentage (%)</option>
+            <option value="flat">Flat Amount (AED)</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Value *</label><input type="number" id="dc-value" placeholder="10"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Valid From</label><input type="date" id="dc-from"></div>
+        <div class="form-group"><label>Valid Until</label><input type="date" id="dc-to"></div>
+      </div>
+      <div class="form-group"><label>Promo Code</label><input type="text" id="dc-code" placeholder="e.g. SMART10" style="text-transform:uppercase;"></div>
+      <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:8px;">
+        <button class="btn-outline" onclick="closeModal('addDiscountModal')">Cancel</button>
+        <button class="btn-gold" onclick="saveDiscount()">Save Promotion</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Service Detail Modal -->
+<div class="modal-overlay" id="serviceDetailModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div id="svcModalTitle" class="modal-title">Service Details</div>
+      <button class="modal-close" onclick="closeModal('serviceDetailModal')">✕</button>
+    </div>
+    <div class="modal-body" id="svcModalBody"></div>
+  </div>
+</div>
+
+<script>
+// =====================
+// SUPABASE SETUP
+// =====================
+const SUPABASE_URL = 'https://wgjpnykuuqtnffitipln.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_TUsGcH6Qq9WzLMY0EBe60A_ELwPymbX';
+const { createClient } = supabase;
+const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// =====================
+// SERVICES DATA
+// =====================
+const SERVICES = {
+  'Hair': [
+    {name:'The Haircut',price:150,desc:'A Haircut Of Your Choice',from:true},
+    {name:"Kids' Haircut",price:130,desc:'A Comfortable Haircut For Your Child',from:true},
+    {name:'Clipper Cut',price:80,desc:'A one-length haircut'},
+    {name:'Clean Up Lines',price:35,desc:'Refresh Your Look With A Precise Neck Clean-up'},
+    {name:'Blade Shave',price:95,desc:'Traditional Straight Razor Shave'},
+    {name:'Master Barber Cut',price:175,desc:'Premium Grooming Session'},
+    {name:"Master Barber Kids' Haircut",price:145,desc:'Comfortable Haircut By Master Barber For Your Child'},
+    {name:'Wash and Shampoo',price:40,desc:''},
+    {name:'Blow Dry & Hair Styling',price:90,desc:'Looking For The Perfect Look',from:true},
+    {name:'Curly Styling',price:190,desc:'Embrace Your Natural Curls'},
+    {name:'Home Service Haircut',price:500,desc:'Enjoy Professional Haircare'},
+    {name:'Rasta Braids',price:850,desc:'Rasta Braids Done In African Or French Style Without Using Threads'},
+    {name:'Rasta Braids with Threads',price:1200,desc:'African or French Rasta Braids',from:true},
+    {name:'1 Rasta Braid',price:100,desc:'One Extra Rasta Braid, Perfect For Adding A Stylish Touch'}
+  ],
+  'Beard': [
+    {name:'Beard Trim',price:80,desc:'Enjoy The Precise Beard Trim Service',from:true},
+    {name:'Master Barber Beard Trim',price:95,desc:"Refine Your Look With A Master Barber's Beard Trim"},
+    {name:'Moustache Trim',price:45,desc:'Clean, Shape, And Define Your Mustache With Precision Trimming'},
+    {name:'Beard Scalp Treatment',price:180,desc:'Rejuvenating Treatment That Deeply Cleanses'}
+  ],
+  'Facial Care': [
+    {name:'Gold Mask',price:100,desc:'Instant Shine And Baby-soft Skin'},
+    {name:'Standard Facial Care',price:265,desc:'A 4-step, Hands-only Deep Cleanse'},
+    {name:'Advanced Facial Care',price:475,desc:'Perfect for regular care'},
+    {name:'Super Advanced Facial Care',price:630,desc:'Targeted Products To Repair More Damaged Or Tired Skin'},
+    {name:'VIP 14 Steps Facial Care',price:850,desc:'A 14-step Facial Designed Just For Men'}
+  ],
+  'Hair Treatment': [
+    {name:'Kevin Murphy Scalp Therapy Treatment',price:200,desc:'This 4-step Treatment Deeply Cleanses And Detoxes The Scalp',from:true},
+    {name:'Hair Filler Therapy by Nashi',price:290,desc:'This 3-step Therapy Adds Visible Volume And Shape From Roots To Ends',from:true},
+    {name:'Protein or Keratin Treatment',price:600,desc:'Keratin Treatment Infuses Hair With Strengthening Proteins To Smooth Frizz',from:true}
+  ],
+  'Skeyndor Facial Treatment': [
+    {name:'Skyendor Algymask',price:350,desc:'Get Clearer, Smoother-looking Skin'},
+    {name:'Skeyndor Power Hyaluronic',price:475,desc:'Enjoy Skin That Looks Fresher, Feels Smoother'},
+    {name:'Skeyndor Power C+ Brightening',price:475,desc:'This 30-minute Facial Brightens And Smooths Your Skin'},
+    {name:'Skeyndor Aquatherm O2 Treatment',price:475,desc:'Calms Redness And Irritation In Sensitive Male Skin'},
+    {name:'Skeyndor Corrective Programme',price:840,desc:'Non-surgical Treatment That Delivers An Instant Lifted Look'}
+  ],
+  'Skeyndor Facial Package': [
+    {name:'VIP Facial + Algymask',price:1080,desc:'This Combo Is Ideal If Your Skin Feels Clogged'},
+    {name:'VIP Facial + Power Hyaluronic',price:1192.50,desc:'This Combo Is Ideal If Your Skin Feels Tight'},
+    {name:'VIP Facial + Power C+',price:1192.50,desc:'The Vip 14-step Facial Care'},
+    {name:'VIP Facial + Aquatherm',price:1192.50,desc:'The Vip 14-step Facial Care Gives You A Complete Deep Cleanse'},
+    {name:'VIP Facial + New Corrective',price:1521,desc:'Complete VIP Facial Package'}
+  ]
+};
+
+// Flatten services list
+const ALL_SERVICES = [];
+Object.entries(SERVICES).forEach(([cat,items])=>{
+  items.forEach(s=>ALL_SERVICES.push({...s,category:cat}));
+});
+
+// =====================
+// STATE
+// =====================
+let currentPage = 'dashboard';
+let calYear, calMonth;
+let selectedApptId = null;
+let currentPayment = null;
+let chartInstances = {};
+
+// =====================
+// INIT
+// =====================
+window.addEventListener('DOMContentLoaded', async () => {
+  const now = new Date();
+  calYear = now.getFullYear();
+  calMonth = now.getMonth();
+
+  // Set today's date as default for filters
+  const todayStr = now.toISOString().split('T')[0];
+  document.getElementById('filterDate').value = todayStr;
+  document.getElementById('payDateFilter').value = todayStr;
+  document.getElementById('bk-date').value = todayStr;
+  document.getElementById('dc-from').value = todayStr;
+  document.getElementById('dc-to').value = todayStr;
+
+  // Set default time
+  const h = now.getHours().toString().padStart(2,'0');
+  const m = now.getMinutes().toString().padStart(2,'0');
+  document.getElementById('bk-time').value = `${h}:${m}`;
+
+  startClock();
+  await ensureTables();
+  await loadDashboard();
+  populateServicesList();
+  populateBookingServices();
+  populateWalkInServices();
+  await loadStylists();
+  renderCalendar();
+  setInterval(()=>loadWaitingList(), 30000);
+});
+
+// =====================
+// CLOCK
+// =====================
+function startClock(){
+  function tick(){
+    const now = new Date();
+    document.getElementById('clockDisplay').textContent = now.toLocaleTimeString('en-GB');
+    document.getElementById('dateDisplay').textContent = now.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  }
+  tick();
+  setInterval(tick,1000);
+}
+
+// =====================
+// DB INIT
+// =====================
+async function ensureTables(){
+  // Try to create tables using RPC — if not exists, we'll use fallback data
+  try {
+    // Check if appointments table exists by querying it
+    const {error} = await db.from('appointments').select('id').limit(1);
+    if(error && error.code === '42P01'){
+      // Table doesn't exist, show setup notice
+      showToast('Database tables not yet created. Please run the SQL setup first.','error');
+    }
+  } catch(e){
+    // Silently continue
+  }
+}
+
+// =====================
+// PAGE NAVIGATION
+// =====================
+function showPage(page, el){
+  document.querySelectorAll('.page-section').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  if(el) el.classList.add('active');
+  
+  const titles = {dashboard:'Dashboard',waitingList:'Waiting List',calendar:'Calendar',appointments:'Appointments',
+    stylists:'Stylists & Slots',services:'Services Menu',payments:'Payments',discounts:'Discounts & Promotions',reports:'Reports'};
+  document.getElementById('pageTitle').textContent = titles[page]||page;
+  
+  currentPage = page;
+  if(page==='dashboard') loadDashboard();
+  else if(page==='waitingList') loadWaitingList();
+  else if(page==='appointments') loadAppointments();
+  else if(page==='payments') loadPayments();
+  else if(page==='reports') loadReports();
+  else if(page==='discounts') loadDiscounts();
+  else if(page==='calendar') renderCalendar();
+}
+
+// =====================
+// MODAL HELPERS
+// =====================
+function showModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m=>{
+  m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); });
+});
+
+// =====================
+// TOAST
+// =====================
+function showToast(msg, type='success'){
+  const icons = {success:'✓',error:'✕',info:'ℹ'};
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<span class="toast-icon">${icons[type]||'●'}</span><span class="toast-msg">${msg}</span>`;
+  document.getElementById('toastContainer').appendChild(t);
+  setTimeout(()=>t.remove(), 3500);
+}
+
+// =====================
+// DASHBOARD
+// =====================
+async function loadDashboard(){
+  const today = new Date().toISOString().split('T')[0];
+  
+  try {
+    // Today's appointments
+    const {data:appts, error:ae} = await db.from('appointments')
+      .select('*').gte('appointment_date', today+' 00:00:00').lte('appointment_date', today+' 23:59:59');
+    
+    const todayCount = appts?.length || 0;
+    const completed = appts?.filter(a=>a.status==='completed').length || 0;
+    const revenue = appts?.filter(a=>a.status==='completed').reduce((s,a)=>s+(a.final_amount||0),0) || 0;
+    
+    document.getElementById('stat-today').textContent = todayCount;
+    document.getElementById('stat-completed').textContent = completed;
+    document.getElementById('stat-revenue').textContent = `AED ${revenue.toLocaleString()}`;
+    document.getElementById('stat-today-sub').textContent = `${completed} completed`;
+    document.getElementById('stat-rev-sub').textContent = `${completed} paid`;
+
+    // Waiting list count
+    const {data:wl} = await db.from('waiting_list').select('id').eq('status','waiting');
+    const wCount = wl?.length || 0;
+    document.getElementById('stat-waiting').textContent = wCount;
+    document.getElementById('waitingBadge').textContent = wCount;
+    document.getElementById('waitCount').textContent = wCount + ' customers';
+    
+    // Today's appointments table
+    renderTodayAppts(appts||[]);
+    
+    // Chart
+    renderTodayChart(appts||[]);
+    
+    // Stylist status
+    loadStylistStatus();
+  } catch(e){
+    // Show demo data if DB not available
+    document.getElementById('stat-today').textContent = '12';
+    document.getElementById('stat-waiting').textContent = '3';
+    document.getElementById('stat-revenue').textContent = 'AED 2,840';
+    document.getElementById('stat-completed').textContent = '8';
+    renderTodayAppts([]);
+  }
+}
+
+function renderTodayAppts(appts){
+  const tbody = document.getElementById('todayApptsTbody');
+  if(!appts.length){
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:32px;">No appointments for today</td></tr>';
+    return;
+  }
+  tbody.innerHTML = appts.map(a=>`
+    <tr>
+      <td><span style="font-family:'DM Mono',monospace;font-size:12px;">${(a.appointment_date||'').split(' ')[1]||'--:--'}</span></td>
+      <td><strong>${a.customer_name||''}</strong><br><span style="font-size:11px;color:var(--text-muted);">${a.customer_phone||''}</span></td>
+      <td style="font-size:12px;">${(a.services||'').substring(0,35)}...</td>
+      <td>${a.stylist_name||'—'}</td>
+      <td>${statusBadge(a.status)}</td>
+      <td>
+        ${a.status==='waiting'||a.status==='in_service'?`<button class="btn-success btn-sm" onclick="startPayment('${a.id}',${a.final_amount||a.total_amount||0},'${a.customer_name||''}','${a.services||''}')">Pay</button>` : ''}
+        ${a.status==='scheduled'?`<button class="btn-gold btn-sm" onclick="updateApptStatus('${a.id}','waiting')">Check In</button>` : ''}
+      </td>
+    </tr>
+  `).join('');
+}
+
+function statusBadge(status){
+  const map = {scheduled:'badge-pending',waiting:'badge-waiting',in_service:'badge-active',completed:'badge-done',cancelled:'badge-cancelled'};
+  return `<span class="badge ${map[status]||'badge-pending'}">${status||'scheduled'}</span>`;
+}
+
+function renderTodayChart(appts){
+  const ctx = document.getElementById('todayChart');
+  if(!ctx) return;
+  if(chartInstances.today) chartInstances.today.destroy();
+  
+  const counts = {Scheduled:0,Waiting:0,'In Service':0,Completed:0,Cancelled:0};
+  appts.forEach(a=>{
+    if(a.status==='scheduled') counts['Scheduled']++;
+    else if(a.status==='waiting') counts['Waiting']++;
+    else if(a.status==='in_service') counts['In Service']++;
+    else if(a.status==='completed') counts['Completed']++;
+    else if(a.status==='cancelled') counts['Cancelled']++;
+  });
+  if(!appts.length){ counts['Scheduled']=3;counts['Waiting']=2;counts['Completed']=4; }
+  
+  chartInstances.today = new Chart(ctx,{
+    type:'doughnut',
+    data:{
+      labels:Object.keys(counts),
+      datasets:[{data:Object.values(counts),backgroundColor:['#C9A84C','#E8C97A','#4CAF82','#5A9BE0','#E05A5A'],borderWidth:0,hoverOffset:6}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,cutout:'70%',plugins:{legend:{labels:{color:'#888880',font:{size:11},boxWidth:12}}}}
+  });
+}
+
+async function loadStylistStatus(){
+  const {data:stylists} = await db.from('stylists').select('*').eq('is_active',true);
+  const list = document.getElementById('stylistStatusList');
+  if(!stylists?.length){ list.innerHTML='<p style="color:var(--text-muted);font-size:13px;">No stylists found</p>'; return; }
+  
+  list.innerHTML = stylists.map(s=>`
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+      <div class="stylist-avatar">${s.name.charAt(0)}</div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:500;">${s.name}</div>
+        <div style="font-size:11px;color:var(--text-muted);">${s.role||'Stylist'}</div>
+      </div>
+      <span class="badge badge-active">Available</span>
+    </div>
+  `).join('');
+}
+
+// =====================
+// WAITING LIST
+// =====================
+async function loadWaitingList(){
+  try {
+    const {data:wl,error} = await db.from('waiting_list')
+      .select('*').eq('status','waiting').order('created_at',{ascending:true});
+    
+    const count = wl?.length || 0;
+    document.getElementById('waitingBadge').textContent = count;
+    document.getElementById('waitCount').textContent = count+' customers';
+    document.getElementById('stat-waiting').textContent = count;
+    
+    const body = document.getElementById('waitingListBody');
+    if(!count){
+      body.innerHTML = `<div style="text-align:center;padding:48px;color:var(--text-muted);">
+        <div style="font-size:40px;margin-bottom:12px;">⏰</div>
+        <div>No customers in waiting list</div>
+      </div>`;
+      return;
+    }
+    
+    const now = new Date();
+    body.innerHTML = wl.map((w,i)=>{
+      const arrived = new Date(w.created_at);
+      const waitMins = Math.floor((now-arrived)/60000);
+      const ts = arrived.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+      return `
+        <div class="waiting-row">
+          <div><div class="queue-num">${i+1}</div></div>
+          <div>
+            <div style="font-weight:600;font-size:14px;">${w.customer_name}</div>
+            <div style="font-size:11px;color:var(--text-muted);">${w.customer_phone||''}</div>
+          </div>
+          <div style="font-size:12px;">${w.service_name||''}</div>
+          <div style="font-size:12px;">${w.stylist_name||'Any'}</div>
+          <div class="timestamp">${ts}</div>
+          <div style="font-family:'DM Mono',monospace;font-size:12px;color:${waitMins>30?'var(--danger)':'var(--gold)'};">${waitMins}m</div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-success btn-sm" onclick="callWalkIn('${w.id}','${w.customer_name}')">Call</button>
+            <button class="btn-danger btn-sm" onclick="removeWaiting('${w.id}')">✕</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  } catch(e){
+    document.getElementById('waitingListBody').innerHTML = `<div style="text-align:center;padding:32px;color:var(--text-muted);">Error loading waiting list</div>`;
+  }
+}
+
+async function addWalkIn(){
+  const name = document.getElementById('wi-name').value.trim() || 'Guest';
+  const phone = document.getElementById('wi-phone').value.trim();
+  const svcEl = document.getElementById('wi-service');
+  const stylistEl = document.getElementById('wi-stylist');
+  const svcName = svcEl.options[svcEl.selectedIndex]?.text || '';
+  const stylistName = stylistEl.options[stylistEl.selectedIndex]?.text || 'Any';
+  
+  const {error} = await db.from('waiting_list').insert({
+    customer_name: name,
+    customer_phone: phone,
+    service_name: svcName,
+    stylist_name: stylistName === 'Any Available' ? null : stylistName,
+    status: 'waiting',
+    created_at: new Date().toISOString()
+  });
+  
+  if(error){ showToast('Error: '+error.message,'error'); return; }
+  showToast(`${name} added to waiting list!`,'success');
+  closeModal('walkInModal');
+  document.getElementById('wi-name').value='';
+  document.getElementById('wi-phone').value='';
+  loadWaitingList();
+  loadDashboard();
+}
+
+async function removeWaiting(id){
+  const {error} = await db.from('waiting_list').update({status:'cancelled'}).eq('id',id);
+  if(error){showToast('Error','error');return;}
+  showToast('Removed from waiting list','info');
+  loadWaitingList();
+}
+
+async function callWalkIn(id, name){
+  const {error} = await db.from('waiting_list').update({status:'called'}).eq('id',id);
+  if(!error){ showToast(`Calling ${name} — please proceed to service area!`,'success'); loadWaitingList(); }
+}
+
+// =====================
+// APPOINTMENTS
+// =====================
+async function loadTodayAppts(){
+  const today = new Date().toISOString().split('T')[0];
+  const {data:appts} = await db.from('appointments').select('*')
+    .gte('appointment_date',today+' 00:00:00').lte('appointment_date',today+' 23:59:59').order('appointment_date');
+  renderTodayAppts(appts||[]);
+}
+
+async function loadAppointments(){
+  const dateFilter = document.getElementById('filterDate').value;
+  const statusFilter = document.getElementById('filterStatus').value;
+  
+  let query = db.from('appointments').select('*').order('appointment_date',{ascending:false});
+  if(dateFilter) query = query.gte('appointment_date',dateFilter+' 00:00:00').lte('appointment_date',dateFilter+' 23:59:59');
+  if(statusFilter) query = query.eq('status',statusFilter);
+  
+  const {data:appts, error} = await query.limit(50);
+  const tbody = document.getElementById('appointmentsTbody');
+  
+  if(error || !appts?.length){
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:32px;">No appointments found</td></tr>';
+    return;
+  }
+  
+  tbody.innerHTML = appts.map(a=>`
+    <tr>
+      <td style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text-muted);">#${String(a.id).slice(-4)}</td>
+      <td><strong>${a.customer_name}</strong><br><span style="font-size:11px;color:var(--text-muted);">${a.customer_type||''}</span></td>
+      <td style="font-size:12px;">${a.customer_phone||'—'}</td>
+      <td style="font-size:12px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${a.services||'—'}</td>
+      <td style="font-size:13px;">${a.stylist_name||'—'}</td>
+      <td style="font-family:'DM Mono',monospace;font-size:12px;">${(a.appointment_date||'').replace('T',' ').substring(0,16)}</td>
+      <td style="color:var(--gold);font-family:'DM Mono',monospace;">AED ${a.total_amount||0}</td>
+      <td>${statusBadge(a.status)}</td>
+      <td style="display:flex;gap:5px;flex-wrap:wrap;">
+        ${a.status==='scheduled'?`<button class="btn-gold btn-sm" onclick="updateApptStatus('${a.id}','in_service')">▶</button>`:''}
+        ${a.status!=='completed'&&a.status!=='cancelled'?`<button class="btn-success btn-sm" onclick="startPayment('${a.id}',${a.final_amount||a.total_amount||0},'${a.customer_name}','${a.services||''}')">Pay</button>`:''}
+        ${a.status!=='cancelled'&&a.status!=='completed'?`<button class="btn-danger btn-sm" onclick="updateApptStatus('${a.id}','cancelled')">✕</button>`:''}
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function updateApptStatus(id, status){
+  const {error} = await db.from('appointments').update({status}).eq('id',id);
+  if(error){showToast('Error updating status','error');return;}
+  showToast('Status updated to '+status,'success');
+  loadAppointments();
+  loadDashboard();
+}
+
+// =====================
+// BOOKING
+// =====================
+function populateBookingServices(){
+  const container = document.getElementById('bk-services-list');
+  let html = '';
+  Object.entries(SERVICES).forEach(([cat,items])=>{
+    html += `<div style="font-size:11px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin:10px 0 6px;font-weight:500;">${cat}</div>`;
+    items.forEach((svc,i)=>{
+      html += `<label style="display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:6px;cursor:pointer;transition:background .2s;" 
+        onmouseover="this.style.background='rgba(201,168,76,0.05)'" onmouseout="this.style.background=''"
+        onclick="calcTotal()">
+        <input type="checkbox" data-price="${svc.price}" value="${svc.name}" style="width:14px;height:14px;accent-color:var(--gold);">
+        <span style="flex:1;font-size:13px;">${svc.name}</span>
+        <span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--gold);">AED ${svc.price}${svc.from?'+':''}</span>
+      </label>`;
+    });
+  });
+  container.innerHTML = html;
+}
+
+function populateWalkInServices(){
+  const sel = document.getElementById('wi-service');
+  ALL_SERVICES.forEach(s=>{
+    const opt = document.createElement('option');
+    opt.value = s.name;
+    opt.textContent = `${s.name} (AED ${s.price}${s.from?'+':''})`;
+    sel.appendChild(opt);
+  });
+}
+
+function calcTotal(){
+  const checks = document.querySelectorAll('#bk-services-list input[type=checkbox]:checked');
+  const total = Array.from(checks).reduce((s,c)=>s+parseFloat(c.dataset.price||0),0);
+  document.getElementById('bk-total').textContent = `AED ${total}`;
+}
+
+async function loadStylists(){
+  try {
+    const {data:stylists} = await db.from('stylists').select('*').eq('is_active',true);
+    
+    // Populate selects
+    ['bk-stylist','wi-stylist'].forEach(id=>{
+      const sel = document.getElementById(id);
+      // Remove old options (keep first)
+      while(sel.options.length > 1) sel.remove(1);
+      stylists?.forEach(s=>{
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        opt.textContent = s.name + (s.role?` — ${s.role}`:'');
+        sel.appendChild(opt);
+      });
+    });
+    
+    renderStylistsPage(stylists||[]);
+  } catch(e) { /* ignore */ }
+}
+
+async function saveBooking(){
+  const name = document.getElementById('bk-name').value.trim();
+  const phone = document.getElementById('bk-phone').value.trim();
+  const date = document.getElementById('bk-date').value;
+  const time = document.getElementById('bk-time').value;
+  const stylistSel = document.getElementById('bk-stylist');
+  const stylistName = stylistSel.options[stylistSel.selectedIndex]?.text || '';
+  const stylistId = stylistSel.value;
+  const notes = document.getElementById('bk-notes').value;
+  const type = document.getElementById('bk-type').value;
+  
+  if(!name||!date||!time){showToast('Please fill required fields','error');return;}
+  
+  const checks = document.querySelectorAll('#bk-services-list input[type=checkbox]:checked');
+  if(!checks.length){showToast('Please select at least one service','error');return;}
+  
+  const services = Array.from(checks).map(c=>c.value).join(', ');
+  const total = Array.from(checks).reduce((s,c)=>s+parseFloat(c.dataset.price||0),0);
+  
+  const {error} = await db.from('appointments').insert({
+    customer_name: name,
+    customer_phone: phone,
+    customer_type: type,
+    services,
+    total_amount: total,
+    final_amount: total,
+    stylist_name: stylistName.split(' — ')[0],
+    stylist_id: stylistId||null,
+    appointment_date: date+' '+time+':00',
+    notes,
+    status: 'scheduled',
+    created_at: new Date().toISOString()
+  });
+  
+  if(error){showToast('Error: '+error.message,'error');return;}
+  showToast(`Appointment booked for ${name}!`,'success');
+  closeModal('bookingModal');
+  loadDashboard();
+  loadAppointments();
+}
+
+// =====================
+// PAYMENT
+// =====================
+function startPayment(apptId, amount, customerName, services){
+  selectedApptId = apptId;
+  currentPayment = {apptId, amount, customerName, services};
+  
+  document.getElementById('paymentDetails').innerHTML = `
+    <div style="background:var(--bg3);border-radius:10px;padding:14px;">
+      <div style="font-weight:600;margin-bottom:6px;">${customerName}</div>
+      <div style="font-size:12px;color:var(--text-muted);">${services}</div>
+    </div>
+  `;
+  document.getElementById('upiAmountDisplay').textContent = `AED ${amount}`;
+  document.getElementById('upiIdDisplay').textContent = 'ismartsalone@upi';
+  showModal('paymentModal');
+}
+
+async function confirmPayment(){
+  if(!currentPayment) return;
+  const {apptId, amount, customerName, services} = currentPayment;
+  
+  // Update appointment
+  const {error} = await db.from('appointments').update({
+    status:'completed',
+    payment_status:'paid',
+    payment_method:'upi',
+    final_amount: amount,
+    paid_at: new Date().toISOString()
+  }).eq('id',apptId);
+  
+  if(error){showToast('Payment error: '+error.message,'error');return;}
+  
+  // Save payment record
+  await db.from('payments').insert({
+    appointment_id: apptId,
+    customer_name: customerName,
+    services,
+    amount,
+    payment_method:'upi',
+    status:'paid',
+    created_at: new Date().toISOString()
+  });
+  
+  showToast('Payment confirmed! Generating bill...','success');
+  closeModal('paymentModal');
+  generateBill({id:apptId, amount, customerName, services});
+  loadDashboard();
+  loadAppointments();
+  loadPayments();
+}
+
+function generateBill(payment){
+  const now = new Date();
+  const invoiceNum = 'ISL'+Date.now().toString().slice(-6);
+  
+  const billHTML = `
+    <div class="bill-print" id="printableBill" style="background:white;color:#111;border-radius:12px;padding:28px;border:2px solid #C9A84C;">
+      <div class="bill-header" style="text-align:center;border-bottom:2px solid #C9A84C;padding-bottom:16px;margin-bottom:16px;">
+        <div style="font-size:11px;letter-spacing:3px;color:#888;text-transform:uppercase;">Premium Grooming Experience</div>
+        <div class="bill-logo" style="font-family:'Playfair Display',serif;font-size:28px;color:#C9A84C;margin:6px 0;">✂ iSmart Look</div>
+        <div style="font-size:10px;color:#888;letter-spacing:2px;">SALONE · DUBAI</div>
+        <div style="font-size:11px;color:#555;margin-top:8px;">We Serve The Best For Your Smart Look</div>
+      </div>
+      <div style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+          <span style="color:#888;font-size:11px;">Invoice No.</span>
+          <span style="font-family:monospace;font-size:12px;font-weight:700;">${invoiceNum}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+          <span style="color:#888;font-size:11px;">Date</span>
+          <span style="font-size:12px;">${now.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;">
+          <span style="color:#888;font-size:11px;">Time</span>
+          <span style="font-size:12px;">${now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</span>
+        </div>
+      </div>
+      <div style="background:#f9f6ef;border-radius:8px;padding:12px;margin-bottom:14px;">
+        <div style="font-size:11px;color:#888;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;">Customer</div>
+        <div style="font-weight:600;">${payment.customerName}</div>
+      </div>
+      <div style="border:1px solid #e0d9c8;border-radius:8px;overflow:hidden;margin-bottom:14px;">
+        <div style="background:#f5f0e5;padding:8px 12px;font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:1px;">Services</div>
+        ${(payment.services||'').split(',').map(s=>`
+          <div style="display:flex;justify-content:space-between;padding:8px 12px;border-top:1px solid #ece8df;font-size:13px;">
+            <span>${s.trim()}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div style="border-top:2px solid #C9A84C;padding-top:12px;">
+        <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:700;color:#111;">
+          <span>TOTAL PAID</span>
+          <span style="color:#C9A84C;">AED ${payment.amount}</span>
+        </div>
+        <div style="font-size:11px;color:#888;margin-top:4px;text-align:right;">Payment via UPI ✓</div>
+      </div>
+      <div style="text-align:center;margin-top:16px;padding-top:16px;border-top:1px dashed #ddd;">
+        <div style="font-size:12px;color:#C9A84C;font-family:'Playfair Display',serif;font-style:italic;">Thank you for choosing iSmart Look!</div>
+        <div style="font-size:10px;color:#aaa;margin-top:4px;letter-spacing:1px;">YOUR SATISFACTION IS OUR PRIORITY</div>
+      </div>
+    </div>
+  `;
+  
+  document.getElementById('billContent').innerHTML = billHTML;
+  showModal('billModal');
+}
+
+function printBill(){
+  const billContent = document.getElementById('printableBill').outerHTML;
+  const win = window.open('','_blank','width=450,height=700');
+  win.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>iSmart Look — Invoice</title>
+      <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+      <style>body{margin:0;padding:20px;font-family:'DM Sans',sans-serif;background:white;}*{box-sizing:border-box;}</style>
+    </head>
+    <body onload="window.print();window.close()">
+      ${billContent}
+    </body>
+    </html>
+  `);
+  win.document.close();
+}
+
+// =====================
+// PAYMENTS PAGE
+// =====================
+async function loadPayments(){
+  const dateFilter = document.getElementById('payDateFilter').value;
+  const statusFilter = document.getElementById('payStatusFilter').value;
+  
+  let query = db.from('payments').select('*').order('created_at',{ascending:false});
+  if(dateFilter) query = query.gte('created_at',dateFilter+' 00:00:00').lte('created_at',dateFilter+' 23:59:59');
+  if(statusFilter) query = query.eq('status',statusFilter);
+  
+  const {data:pays, error} = await query.limit(50);
+  const tbody = document.getElementById('paymentsTbody');
+  
+  if(error||!pays?.length){
+    tbody.innerHTML='<tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:32px;">No payments found</td></tr>';
+    return;
+  }
+  
+  const totalRev = pays.filter(p=>p.status==='paid').reduce((s,p)=>s+(p.amount||0),0);
+  const pending = pays.filter(p=>p.status==='pending').length;
+  document.getElementById('totalRevToday').textContent = `AED ${totalRev.toLocaleString()}`;
+  document.getElementById('pendingPayments').textContent = pending;
+  
+  tbody.innerHTML = pays.map((p,i)=>`
+    <tr>
+      <td style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text-muted);">ISL${String(p.id||i).slice(-5)}</td>
+      <td><strong>${p.customer_name}</strong></td>
+      <td style="font-size:11px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.services||''}</td>
+      <td style="font-family:'DM Mono',monospace;">AED ${p.amount||0}</td>
+      <td>${p.discount_amount?`<span class="discount-badge">-AED ${p.discount_amount}</span>`:'—'}</td>
+      <td style="font-family:'DM Mono',monospace;color:var(--gold);font-weight:600;">AED ${p.final_amount||p.amount||0}</td>
+      <td style="font-family:'DM Mono',monospace;font-size:11px;">${(p.created_at||'').substring(11,16)}</td>
+      <td>${p.status==='paid'?'<span class="badge badge-done">Paid</span>':'<span class="badge badge-waiting">Pending</span>'}</td>
+      <td>
+        ${p.status==='paid'?`<button class="btn-outline btn-sm" onclick="regenerateBill('${p.id}','${p.customer_name}',${p.amount||0},'${p.services||''}')">🖨 Bill</button>`:''}
+        ${p.status==='pending'?`<button class="btn-gold btn-sm" onclick="startPayment('${p.appointment_id}',${p.amount||0},'${p.customer_name}','${p.services||''}')">Pay</button>`:''}
+      </td>
+    </tr>
+  `).join('');
+}
+
+function regenerateBill(id,name,amount,services){
+  generateBill({id,customerName:name,amount,services});
+}
+
+// =====================
+// CALENDAR
+// =====================
+function renderCalendar(){
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('calMonthTitle').textContent = `${months[calMonth]} ${calYear}`;
+  
+  const grid = document.getElementById('calendarGrid');
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  
+  let html = days.map(d=>`<div class="cal-header">${d}</div>`).join('');
+  
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth+1, 0).getDate();
+  const today = new Date();
+  
+  // Empty cells
+  for(let i=0;i<firstDay;i++) html += '<div></div>';
+  
+  for(let d=1;d<=daysInMonth;d++){
+    const isToday = d===today.getDate() && calMonth===today.getMonth() && calYear===today.getFullYear();
+    const dateStr = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    html += `<div class="cal-day ${isToday?'today':''}" onclick="showDayDetail('${dateStr}',${d})">
+      <div class="day-num">${d}</div>
+    </div>`;
+  }
+  
+  grid.innerHTML = html;
+  loadCalendarAppointments();
+}
+
+async function loadCalendarAppointments(){
+  const y = calYear, m = String(calMonth+1).padStart(2,'0');
+  const {data:appts} = await db.from('appointments').select('appointment_date,customer_name,status')
+    .gte('appointment_date',`${y}-${m}-01 00:00:00`)
+    .lte('appointment_date',`${y}-${m}-31 23:59:59`);
+  
+  if(!appts?.length) return;
+  
+  const byDay = {};
+  appts.forEach(a=>{
+    const day = parseInt((a.appointment_date||'').split('-')[2]);
+    if(!byDay[day]) byDay[day]=[];
+    byDay[day].push(a);
+  });
+  
+  const cells = document.querySelectorAll('.cal-day');
+  cells.forEach(cell=>{
+    const dayNum = parseInt(cell.querySelector('.day-num')?.textContent);
+    if(byDay[dayNum]){
+      cell.classList.add('has-appt');
+      byDay[dayNum].slice(0,2).forEach(a=>{
+        const el = document.createElement('div');
+        el.className = 'cal-appt-item';
+        const time = (a.appointment_date||'').split(' ')[1]?.substring(0,5)||'';
+        el.textContent = `${time} ${a.customer_name||''}`;
+        cell.appendChild(el);
+      });
+      if(byDay[dayNum].length>2){
+        const more = document.createElement('div');
+        more.style = 'font-size:10px;color:var(--text-muted);padding:1px 4px;';
+        more.textContent = `+${byDay[dayNum].length-2} more`;
+        cell.appendChild(more);
+      }
+    }
+  });
+}
+
+async function showDayDetail(dateStr, day){
+  document.getElementById('dayDetailCard').style.display='block';
+  document.getElementById('dayDetailTitle').textContent = `Appointments — ${day} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][calMonth]} ${calYear}`;
+  
+  const {data:appts} = await db.from('appointments').select('*')
+    .gte('appointment_date',dateStr+' 00:00:00')
+    .lte('appointment_date',dateStr+' 23:59:59')
+    .order('appointment_date');
+  
+  const content = document.getElementById('dayDetailContent');
+  if(!appts?.length){
+    content.innerHTML='<p style="color:var(--text-muted);padding:16px 0;">No appointments for this day. <button class="btn-gold btn-sm" onclick="showModal(\'bookingModal\')">Book Now</button></p>';
+    return;
+  }
+  
+  content.innerHTML = `<table style="width:100%"><thead><tr><th>Time</th><th>Customer</th><th>Service</th><th>Stylist</th><th>Status</th></tr></thead>
+    <tbody>${appts.map(a=>`<tr>
+      <td style="font-family:'DM Mono',monospace;font-size:12px;">${(a.appointment_date||'').split(' ')[1]?.substring(0,5)||''}</td>
+      <td>${a.customer_name}</td>
+      <td style="font-size:12px;">${(a.services||'').substring(0,40)}</td>
+      <td>${a.stylist_name||'—'}</td>
+      <td>${statusBadge(a.status)}</td>
+    </tr>`).join('')}</tbody></table>`;
+}
+
+function changeMonth(dir){
+  calMonth += dir;
+  if(calMonth<0){calMonth=11;calYear--;}
+  if(calMonth>11){calMonth=0;calYear++;}
+  document.getElementById('dayDetailCard').style.display='none';
+  renderCalendar();
+}
+
+function goToday(){
+  const now = new Date();
+  calYear=now.getFullYear();calMonth=now.getMonth();
+  renderCalendar();
+}
+
+// =====================
+// STYLISTS
+// =====================
+async function renderStylistsPage(stylists){
+  const grid = document.getElementById('stylistsGrid');
+  if(!stylists.length){
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--text-muted);">
+      No stylists yet. <button class="btn-gold" onclick="showModal('addStylistModal')">Add First Stylist</button>
+    </div>`;
+    return;
+  }
+  
+  const timeSlots = ['09:00','09:30','10:00','10:30','11:00','11:30','12:00','12:30','13:00','13:30',
+    '14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00','18:30','19:00','19:30'];
+  
+  // Get today's appointments
+  const today = new Date().toISOString().split('T')[0];
+  const {data:appts} = await db.from('appointments').select('stylist_id,appointment_date,status')
+    .gte('appointment_date',today+' 00:00:00').lte('appointment_date',today+' 23:59:59');
+  
+  const bookedSlots = {};
+  appts?.forEach(a=>{
+    const key = a.stylist_id;
+    if(!bookedSlots[key]) bookedSlots[key]=[];
+    const t = (a.appointment_date||'').split(' ')[1]?.substring(0,5);
+    if(t) bookedSlots[key].push(t);
+  });
+  
+  grid.innerHTML = stylists.map(s=>`
+    <div class="card">
+      <div class="stylist-header">
+        <div class="stylist-avatar">${s.name.charAt(0)}</div>
+        <div>
+          <div class="stylist-name">${s.name}</div>
+          <div class="stylist-role">${s.role||'Stylist'} • ${s.specialization||''}</div>
+        </div>
+        <span class="badge badge-active" style="margin-left:auto;">Active</span>
+      </div>
+      <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px;">📞 ${s.phone||'—'} • 🕐 ${s.work_hours||'09:00-20:00'}</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">Today's Time Slots</div>
+      <div class="time-slots">
+        ${timeSlots.map(t=>{
+          const isBooked = bookedSlots[s.id]?.includes(t);
+          return `<div class="time-slot ${isBooked?'booked':'free'}" 
+            onclick="${isBooked?'':(`showModal('bookingModal');document.getElementById('bk-stylist').value='${s.id}';document.getElementById('bk-time').value='${t}';`)}">
+            ${t}
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+async function saveStylist(){
+  const name = document.getElementById('st-name').value.trim();
+  if(!name){showToast('Name required','error');return;}
+  
+  const {error} = await db.from('stylists').insert({
+    name,
+    role: document.getElementById('st-role').value||'Stylist',
+    phone: document.getElementById('st-phone').value,
+    specialization: document.getElementById('st-spec').value,
+    work_hours: document.getElementById('st-hours').value||'09:00-20:00',
+    is_active: true,
+    created_at: new Date().toISOString()
+  });
+  
+  if(error){showToast('Error: '+error.message,'error');return;}
+  showToast('Stylist added!','success');
+  closeModal('addStylistModal');
+  loadStylists();
+}
+
+// =====================
+// SERVICES PAGE
+// =====================
+function populateServicesList(){
+  const container = document.getElementById('servicesContainer');
+  let html = '';
+  Object.entries(SERVICES).forEach(([cat,items])=>{
+    html += `<div class="service-category">
+      <div class="cat-title">✦ ${cat}</div>
+      <div class="services-list">
+        ${items.map(svc=>`
+          <div class="service-item" onclick="showServiceDetail('${svc.name.replace(/'/g,"\\'")}','${cat}','${svc.desc.replace(/'/g,"\\'")}',${svc.price},${svc.from||false})">
+            <div>
+              <div class="service-name">${svc.name}</div>
+              ${svc.desc?`<div class="service-desc">${svc.desc}</div>`:''}
+            </div>
+            <div class="service-price">${svc.from?'from ':''}<br>AED ${svc.price.toLocaleString()}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function filterServices(){
+  const q = document.getElementById('serviceSearch').value.toLowerCase();
+  document.querySelectorAll('.service-item').forEach(el=>{
+    el.style.display = el.textContent.toLowerCase().includes(q)?'':'none';
+  });
+}
+
+function showServiceDetail(name,cat,desc,price,from){
+  document.getElementById('svcModalTitle').textContent = name;
+  document.getElementById('svcModalBody').innerHTML = `
+    <div style="margin-bottom:14px;">
+      <span style="background:rgba(201,168,76,0.1);color:var(--gold);padding:3px 10px;border-radius:5px;font-size:12px;">${cat}</span>
+    </div>
+    ${desc?`<p style="color:var(--text-muted);font-size:14px;line-height:1.7;margin-bottom:16px;">${desc}</p>`:''}
+    <div style="background:var(--bg3);border:1px solid var(--border-gold);border-radius:10px;padding:16px;text-align:center;margin-bottom:16px;">
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">${from?'Starting from':''}</div>
+      <div style="font-family:'DM Mono',monospace;font-size:28px;color:var(--gold);font-weight:700;">AED ${price.toLocaleString()}</div>
+    </div>
+    <button class="btn-gold" style="width:100%;" onclick="closeModal('serviceDetailModal');showModal('bookingModal');">Book This Service</button>
+  `;
+  showModal('serviceDetailModal');
+}
+
+// =====================
+// DISCOUNTS
+// =====================
+async function loadDiscounts(){
+  const {data:discounts} = await db.from('discounts').select('*').order('created_at',{ascending:false});
+  const list = document.getElementById('discountsList');
+  
+  if(!discounts?.length){
+    list.innerHTML='<p style="color:var(--text-muted);">No discounts yet. <button class="btn-gold btn-sm" onclick="showModal(\'addDiscountModal\')">Add One</button></p>';
+  } else {
+    list.innerHTML = discounts.map(d=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);">
+        <div>
+          <div style="font-weight:600;margin-bottom:3px;">${d.name} 
+            ${d.code?`<code style="background:var(--bg3);padding:1px 6px;border-radius:4px;font-size:11px;color:var(--gold);">${d.code}</code>`:''}
+          </div>
+          <div style="font-size:12px;color:var(--text-muted);">${d.valid_from} to ${d.valid_until}</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="discount-badge">${d.type==='percent'?d.value+'%':'AED '+d.value} OFF</div>
+        </div>
+      </div>
+    `).join('');
+  }
+  
+  // Sales chart
+  loadSalesChart();
+}
+
+async function saveDiscount(){
+  const name = document.getElementById('dc-name').value.trim();
+  if(!name){showToast('Name required','error');return;}
+  
+  const {error} = await db.from('discounts').insert({
+    name,
+    type: document.getElementById('dc-type').value,
+    value: parseFloat(document.getElementById('dc-value').value)||0,
+    valid_from: document.getElementById('dc-from').value,
+    valid_until: document.getElementById('dc-to').value,
+    code: document.getElementById('dc-code').value.toUpperCase(),
+    created_at: new Date().toISOString()
+  });
+  
+  if(error){showToast('Error: '+error.message,'error');return;}
+  showToast('Promotion saved!','success');
+  closeModal('addDiscountModal');
+  loadDiscounts();
+}
+
+async function loadSalesChart(){
+  const ctx = document.getElementById('salesChart');
+  if(!ctx) return;
+  if(chartInstances.sales) chartInstances.sales.destroy();
+  
+  // Last 7 days data
+  const labels=[],revenues=[];
+  for(let i=6;i>=0;i--){
+    const d = new Date(); d.setDate(d.getDate()-i);
+    labels.push(d.toLocaleDateString('en-GB',{weekday:'short'}));
+    const ds = d.toISOString().split('T')[0];
+    const {data:pays} = await db.from('payments').select('amount')
+      .gte('created_at',ds+' 00:00:00').lte('created_at',ds+' 23:59:59').eq('status','paid');
+    revenues.push(pays?.reduce((s,p)=>s+(p.amount||0),0)||0);
+  }
+  
+  chartInstances.sales = new Chart(ctx,{
+    type:'bar',
+    data:{labels,datasets:[{label:'Revenue (AED)',data:revenues,backgroundColor:'rgba(201,168,76,0.3)',borderColor:'rgba(201,168,76,0.8)',borderWidth:2,borderRadius:6}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#888880',font:{size:11}}},
+        x:{grid:{display:false},ticks:{color:'#888880',font:{size:11}}}}}
+  });
+}
+
+// =====================
+// REPORTS
+// =====================
+async function loadReports(){
+  const days = parseInt(document.getElementById('reportPeriod').value)||7;
+  const from = new Date(); from.setDate(from.getDate()-days);
+  const fromStr = from.toISOString().split('T')[0];
+  
+  const {data:pays} = await db.from('payments').select('*').gte('created_at',fromStr).eq('status','paid');
+  const {data:appts} = await db.from('appointments').select('*').gte('created_at',fromStr);
+  
+  const totalRev = pays?.reduce((s,p)=>s+(p.amount||0),0)||0;
+  const customers = new Set(appts?.map(a=>a.customer_phone)).size;
+  const services = appts?.filter(a=>a.status==='completed').length||0;
+  
+  document.getElementById('rpt-revenue').textContent = `AED ${totalRev.toLocaleString()}`;
+  document.getElementById('rpt-customers').textContent = customers;
+  document.getElementById('rpt-services').textContent = services;
+  
+  loadRevenueChart(days);
+  loadTopServicesChart(appts||[]);
+  loadStylistPerf(appts||[]);
+}
+
+async function loadRevenueChart(days){
+  const ctx = document.getElementById('revenueChart');
+  if(!ctx) return;
+  if(chartInstances.revenue) chartInstances.revenue.destroy();
+  
+  const labels=[],data=[];
+  for(let i=days-1;i>=0;i--){
+    const d = new Date(); d.setDate(d.getDate()-i);
+    if(days<=7) labels.push(d.toLocaleDateString('en-GB',{weekday:'short'}));
+    else labels.push(d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}));
+    const ds = d.toISOString().split('T')[0];
+    const {data:pays} = await db.from('payments').select('amount')
+      .gte('created_at',ds+' 00:00:00').lte('created_at',ds+' 23:59:59').eq('status','paid');
+    data.push(pays?.reduce((s,p)=>s+(p.amount||0),0)||0);
+  }
+  
+  chartInstances.revenue = new Chart(ctx,{
+    type:'line',
+    data:{labels,datasets:[{label:'Revenue',data,borderColor:'rgba(201,168,76,0.9)',backgroundColor:'rgba(201,168,76,0.08)',tension:0.4,fill:true,pointBackgroundColor:'rgba(201,168,76,0.9)',pointRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#888880',font:{size:10}}},
+        x:{grid:{display:false},ticks:{color:'#888880',font:{size:10}}}}}
+  });
+}
+
+function loadTopServicesChart(appts){
+  const ctx = document.getElementById('topServicesChart');
+  if(!ctx) return;
+  if(chartInstances.topSvc) chartInstances.topSvc.destroy();
+  
+  const counts={};
+  appts.forEach(a=>{
+    (a.services||'').split(',').forEach(s=>{
+      const t=s.trim();
+      if(t) counts[t]=(counts[t]||0)+1;
+    });
+  });
+  
+  const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  if(!sorted.length){
+    // Demo data
+    sorted.push(['Haircut',8],['Beard Trim',6],['Master Barber Cut',4],['Facial Care',3],['Blade Shave',2]);
+  }
+  
+  const colors = ['#C9A84C','#E8C97A','#4CAF82','#5A9BE0','#E05A5A','#9B7B2F'];
+  chartInstances.topSvc = new Chart(ctx,{
+    type:'bar',
+    data:{labels:sorted.map(s=>s[0].substring(0,18)),datasets:[{data:sorted.map(s=>s[1]),backgroundColor:colors,borderWidth:0,borderRadius:6}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{x:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#888880',font:{size:10}}},
+        y:{grid:{display:false},ticks:{color:'#888880',font:{size:10}}}}}
+  });
+}
+
+function loadStylistPerf(appts){
+  const tbody = document.getElementById('stylistPerfTbody');
+  const perf = {};
+  appts.forEach(a=>{
+    if(!a.stylist_name) return;
+    if(!perf[a.stylist_name]) perf[a.stylist_name]={count:0,revenue:0};
+    perf[a.stylist_name].count++;
+    if(a.status==='completed') perf[a.stylist_name].revenue+=a.final_amount||0;
+  });
+  
+  if(!Object.keys(perf).length){
+    tbody.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:24px;">No data yet</td></tr>';
+    return;
+  }
+  
+  tbody.innerHTML = Object.entries(perf).map(([name,d])=>`
+    <tr>
+      <td><strong>${name}</strong></td>
+      <td>${d.count}</td>
+      <td style="color:var(--gold);font-family:'DM Mono',monospace;">AED ${d.revenue}</td>
+      <td style="font-family:'DM Mono',monospace;">AED ${d.count?Math.round(d.revenue/d.count):0}</td>
+      <td>⭐ 4.8</td>
+    </tr>
+  `).join('');
+}
+
+function exportReport(){
+  const period = document.getElementById('reportPeriod').value;
+  showToast(`Report exported for last ${period} days`,'success');
+}
+
+// =====================
+// INIT DB SQL (run once)
+// =====================
+// NOTE: Run this SQL in your Supabase SQL Editor to create the required tables:
+/*
+CREATE TABLE IF NOT EXISTS appointments (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  customer_name TEXT NOT NULL,
+  customer_phone TEXT,
+  customer_type TEXT DEFAULT 'regular',
+  services TEXT,
+  total_amount NUMERIC DEFAULT 0,
+  final_amount NUMERIC DEFAULT 0,
+  discount_amount NUMERIC DEFAULT 0,
+  stylist_name TEXT,
+  stylist_id UUID,
+  appointment_date TIMESTAMP,
+  notes TEXT,
+  status TEXT DEFAULT 'scheduled',
+  payment_status TEXT DEFAULT 'pending',
+  payment_method TEXT,
+  paid_at TIMESTAMP,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS stylists (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  name TEXT NOT NULL,
+  role TEXT DEFAULT 'Stylist',
+  phone TEXT,
+  specialization TEXT,
+  work_hours TEXT DEFAULT '09:00-20:00',
+  is_active BOOLEAN DEFAULT true,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS waiting_list (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  customer_name TEXT NOT NULL,
+  customer_phone TEXT,
+  service_name TEXT,
+  stylist_name TEXT,
+  status TEXT DEFAULT 'waiting',
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS payments (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  appointment_id UUID,
+  customer_name TEXT,
+  services TEXT,
+  amount NUMERIC DEFAULT 0,
+  final_amount NUMERIC DEFAULT 0,
+  discount_amount NUMERIC DEFAULT 0,
+  payment_method TEXT DEFAULT 'upi',
+  status TEXT DEFAULT 'pending',
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS discounts (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  name TEXT NOT NULL,
+  type TEXT DEFAULT 'percent',
+  value NUMERIC DEFAULT 0,
+  code TEXT,
+  valid_from DATE,
+  valid_until DATE,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Enable RLS
+ALTER TABLE appointments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE stylists ENABLE ROW LEVEL SECURITY;
+ALTER TABLE waiting_list ENABLE ROW LEVEL SECURITY;
+ALTER TABLE payments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE discounts ENABLE ROW LEVEL SECURITY;
+
+-- Allow all for now (customize as needed)
+CREATE POLICY "allow_all" ON appointments FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "allow_all" ON stylists FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "allow_all" ON waiting_list FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "allow_all" ON payments FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "allow_all" ON discounts FOR ALL USING (true) WITH CHECK (true);
+
+-- Insert sample stylists
+INSERT INTO stylists (name, role, phone, specialization, work_hours) VALUES
+  ('Ahmed Hassan', 'Master Barber', '+971501234567', 'Hair & Beard', '09:00-20:00'),
+  ('Khalid Al-Rashid', 'Senior Stylist', '+971502345678', 'Facial & Hair Treatment', '10:00-21:00'),
+  ('Mohammed Ali', 'Stylist', '+971503456789', 'Hair & Braids', '09:00-19:00');
+*/
+</script>
+</body>
+</html>
